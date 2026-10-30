@@ -159,7 +159,7 @@ def _find_esphome_device(hass: HomeAssistant, node_name: str):
         has_esphome_identifier = any(
             identifier[0] == "esphome" for identifier in device.identifiers
         )
-        has_esphome_entry = bool(device.config_entries & esphome_entry_ids)
+        has_esphome_entry = device.config_entry_id in esphome_entry_ids
         if not has_esphome_identifier and not has_esphome_entry:
             continue
 
